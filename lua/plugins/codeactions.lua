@@ -1,27 +1,21 @@
 return {
     "rachartier/tiny-code-action.nvim",
     dependencies = {
-        { "nvim-lua/plenary.nvim" },
-
-        -- optional picker via telescope
-        { "nvim-telescope/telescope.nvim" },
-        -- optional picker via fzf-lua
-        { "ibhagwan/fzf-lua" },
-        -- .. or via snacks
-        {
-            "folke/snacks.nvim",
-            opts = {
-                terminal = {},
-            }
-        }
+        "nvim-lua/plenary.nvim",
+        "nvim-telescope/telescope.nvim",
     },
     event = "LspAttach",
-    opts = {},
-    config = function()
-        require("tiny-code-action").setup({})
-
-        vim.keymap.set({ "n", "x" }, "<leader>ca", function()
-            require("tiny-code-action").code_action()
-        end, { noremap = true, silent = true, desc = "code actions" })
-    end
+    opts = {
+        picker = "telescope",
+    },
+    keys = {
+        {
+            "<leader>ca",
+            function()
+                require("tiny-code-action").code_action()
+            end,
+            mode = { "n", "x" },
+            desc = "Code actions",
+        },
+    },
 }

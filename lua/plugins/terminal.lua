@@ -1,10 +1,10 @@
 return {
-	"akinsho/toggleterm.nvim",
-	version = "*",
-	opts = { --[[ things you want to change go here]]
-	},
-
-	config = function()
-		vim.keymap.set("n", "<C-t>", ":ToggleTerminal<CR>", { desc = "Toggle terminal" })
-	end,
+    "akinsho/toggleterm.nvim",
+    version = "*",
+    keys = {
+        { "<C-t>", "<cmd>ToggleTerm<CR>", desc = "Toggle terminal" },
+    },
+    opts = {
+        open_mapping = [[<C-t>]],
+    },
 }

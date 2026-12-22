@@ -3,12 +3,17 @@ return {
     version = "*",
     dependencies = {
         "nvim-lua/plenary.nvim",
-        -- optional but recommended
         { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     },
+    cmd = "Telescope",
+    keys = {
+        { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Find Files" },
+        { "<leader>fg", "<cmd>Telescope live_grep<CR>", desc = "Live grep" },
+        { "<leader>fs", "<cmd>Telescope lsp_document_symbols<CR>", desc = "Lsp symbols" },
+    },
     config = function()
-        vim.keymap.set("n", "<leader>ff", ":Telescope find_files<CR>", { desc = "Find Files" })
-        vim.keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { desc = "Live grep" })
-        vim.keymap.set("n", "<leader>fs", ":Telescope lsp_document_symbols<CR>", { desc = "Lsp symbols" })
+        local telescope = require("telescope")
+        telescope.setup({})
+        pcall(telescope.load_extension, "fzf")
     end,
 }
