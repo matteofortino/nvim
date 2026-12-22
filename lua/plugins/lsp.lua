@@ -22,6 +22,21 @@ return {
                 "clangd",
                 "basedpyright",
                 "emmet_language_server",
+                "html",
+                "cssls",
+                "ts_ls",
+                "intelephense",
+            },
+        })
+
+        -- Let otter.nvim + ts_ls handle JS inside <script> tags while keeping
+        -- html-lsp for HTML and embedded <style> CSS.
+        vim.lsp.config("html", {
+            init_options = {
+                embeddedLanguages = {
+                    css = true,
+                    javascript = false,
+                },
             },
         })
 
@@ -29,7 +44,7 @@ return {
             settings = {
                 basedpyright = {
                     analysis = {
-                        typeCheckingMode = "basic",
+                        typeCheckingMode = "off",
                         diagnosticSeverityOverrides = {
                             reportAny = "none",
                             reportUnknownMemberType = "none",
@@ -50,6 +65,7 @@ return {
                 "javascript",
                 "javascriptreact",
                 "less",
+                "php",
                 "sass",
                 "scss",
                 "pug",
@@ -62,11 +78,7 @@ return {
             },
         })
 
-        -- Enable the server so it attaches to Python files
-        vim.lsp.enable("emmet_language_server")
-        vim.lsp.enable("basedpyright")
-        vim.lsp.enable("lua_ls")
-        vim.lsp.enable("clangd")
+        -- mason-lspconfig automatically enables all installed Mason servers via vim.lsp.enable().
 
         vim.api.nvim_create_autocmd("LspAttach", {
             group = vim.api.nvim_create_augroup("my.lsp", {}),
