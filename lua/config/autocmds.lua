@@ -8,28 +8,11 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
-vim.api.nvim_create_autocmd("BufWritePost", {
-    pattern = "*.tex",
-    callback = function(event)
-        local path = vim.fn.fnamemodify(event.file, ":p")
-        local dir = vim.fn.fnamemodify(path, ":h")
-        local name = vim.fn.fnamemodify(path, ":t")
-
-        vim.fn.jobstart({
-            "latexmk",
-            "-pdf",
-            "-interaction=nonstopmode",
-            "-synctex=1",
-            "-file-line-error",
-            name,
-        }, { cwd = dir })
-    end,
-})
-
 vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("c_devdocs", { clear = true }),
     pattern = "c",
     callback = function(ev)
-        vim.keymap.set("n", "K", function()
+        vim.keymap.set("n", "<leader>K", function()
             local word = vim.fn.expand("<cword>")
             vim.cmd("DevdocsOpenFloat c " .. word)
         end, { buffer = ev.buf, desc = "Open C DevDocs for word under cursor" })
