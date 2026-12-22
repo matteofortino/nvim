@@ -22,3 +22,9 @@ vim.keymap.set("i", ";;E", "È")
 vim.keymap.set("i", ";;I", "Ì")
 vim.keymap.set("i", ";;O", "Ò")
 vim.keymap.set("i", ";;U", "Ù")
+
+-- clear multiple cursors
+vim.keymap.set("n", "<leader>cm", function()
+    local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear multicursors" })
