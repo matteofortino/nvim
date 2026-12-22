@@ -31,3 +31,5 @@ vim.opt.conceallevel = 0
 
 -- Don't create swap files or show swap-file recovery prompts.
 vim.opt.swapfile = false
+
+vim.opt.messagesopt:append("timeout:4000")
