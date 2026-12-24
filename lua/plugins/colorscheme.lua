@@ -9,13 +9,27 @@
 --     end,
 -- }
 return {
-    "catppuccin/nvim",
-    name = "catppuccin",
-    priority = 1000,
-    opts = {},
-    config = function()
-        vim.cmd("colorscheme catppuccin-mocha")
-    end,
+	"catppuccin/nvim",
+	name = "catppuccin",
+	priority = 1000,
+	opts = {},
+	config = function()
+		require("catppuccin").setup({
+			transparent_background = true,
+			float = {
+				transparent = true,
+				solid = false,
+			},
+			custom_highlights = function(colors)
+				return {
+					NormalFloat = { bg = "NONE" },
+					FloatBorder = { fg = colors.lavender, bg = "NONE" },
+					FloatTitle = { fg = colors.lavender, bg = "NONE" },
+				}
+			end,
+		})
+		vim.cmd("colorscheme catppuccin-mocha")
+	end,
 }
 -- return {
 -- 	"folke/tokyonight.nvim",
